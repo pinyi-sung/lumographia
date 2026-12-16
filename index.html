@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界九大主題地圖集</title>
+<meta name="claude:search" content="國中地理會考複習用的互動世界地圖集，共九個主題：經緯線、國家、海峽運河、板塊、氣候洋流、農牧業、礦產能源、都市與宗教。可分頁切換、雙指縮放拖曳、全螢幕檢視，有遮住地名的填圖練習模式，並附歷屆會考與學測地理考題及解析。深綠與米色的圖輯風格，每頁附圖例與會考重點。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#4e5c44;--g2:#6f7f5f;--o:#a9573f;--blush:#e7b8a6;--cream:#f2ead2;--paper:#faf5e4;--ink:#3a3129;--soft:#6b5f52;--line:#ddd2b4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 10%,#fbf6e6 0,var(--cream) 60%),var(--cream);border-bottom:1.5px solid var(--line)}
+.heroin{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px 16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+@media(min-width:760px){.heroin{grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:34px 24px 26px;gap:40px}}
+.art{margin:0;justify-self:center;background:#fffdf4;padding:10px;border:1px solid #d8cba7;box-shadow:0 10px 30px rgba(80,60,30,.16),0 1px 0 #fff inset;transform:rotate(-1.2deg)}
+.art img{display:block;width:100%;max-width:440px;max-height:72vh;height:auto;object-fit:contain}
+.ht{display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:13px;letter-spacing:2px;color:var(--g)}
+.brand span+span::before{content:"／";margin-right:18px;color:var(--blush)}
+.hero h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(34px,7vw,58px);line-height:1.08;letter-spacing:3px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--o)}
+.lede{font-size:16px;line-height:1.75;color:var(--soft);max-width:34em}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;font-size:14px;color:var(--ink)}
+.topics a{color:inherit;text-decoration:none;display:flex;gap:6px;align-items:baseline;padding:4px 0;border-bottom:1px dotted #cdbf9c}
+.topics a b{font-family:'Noto Serif TC',serif;color:var(--o)}
+.petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.8}
+.tabbar{position:sticky;top:0;z-index:20;background:rgba(242,234,210,.96);backdrop-filter:blur(4px);border-bottom:1.5px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:0 auto;padding:8px 12px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 13px;display:flex;gap:7px;align-items:baseline;font-size:14px;font-weight:500;min-height:42px}
+.tab b{font-family:'Noto Serif TC',serif;color:var(--o);font-weight:900}
+.tab[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+.tab[aria-selected=true] b{color:var(--blush)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.kicker{color:var(--o);font-weight:700;font-size:14px;letter-spacing:2px}
+.head h2{font-family:'Noto Serif TC',serif;color:var(--ink);font-weight:900;font-size:clamp(24px,5.4vw,40px);line-height:1.15;letter-spacing:1px}
+.head p{color:var(--soft);font-size:15px;margin-top:4px}
+.tag{color:var(--o);font-weight:700;font-size:16px}
+.card{background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(40,40,20,.10);padding:12px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sub button{border:1.5px solid var(--line);background:var(--paper);color:var(--g);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:38px}
+.sub button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.viewer{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:#dcebf1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.viewer.drag{cursor:grabbing}
+.stage{transform-origin:0 0;width:100%}
+.stage svg{display:block;width:100%;height:auto}
+.ctrls{position:absolute;right:6px;bottom:6px;display:flex;gap:5px;z-index:2}
+.ctrls button{width:36px;height:36px;border-radius:8px;border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.2);color:var(--g);display:grid;place-items:center}
+.ctrls svg{width:18px;height:18px}
+@media(min-width:700px){.ctrls{top:8px;bottom:auto;flex-direction:column}.ctrls button{width:42px;height:42px}}
+.zoomlv{position:absolute;left:8px;bottom:8px;background:rgba(31,74,58,.85);color:#fff;font-size:12px;padding:3px 8px;border-radius:999px;z-index:2;pointer-events:none}
+.hint{font-size:13px;color:var(--soft);margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.toggle{display:flex;align-items:center;gap:8px;border:1.5px solid var(--o);color:var(--o);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;min-height:40px}
+.toggle[aria-pressed=true]{background:var(--o);color:#fff}
+.ghost{border:1.5px solid var(--line);background:#fff;color:var(--soft);border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 4px 2px;border-top:1px solid #eee8d8;margin-top:12px}
+.legend div{display:flex;align-items:center;gap:7px;font-size:14px}
+.legend svg{flex:none}
+.pts{background:var(--paper);border:2px solid var(--g);border-radius:6px;padding:16px}
+.pts h3{font-family:'Noto Serif TC',serif;color:var(--g);font-size:20px;font-weight:900;margin-bottom:10px}
+.pts ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 28px;counter-reset:n}
+.pts li{display:flex;gap:10px;font-size:15.5px;line-height:1.6;counter-increment:n}
+.pts li::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:13px;background:var(--o);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:2px}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav button{flex:1;border:0;background:var(--g);color:#fff;border-radius:8px;padding:12px;font-size:15px;font-weight:700;min-height:48px}
+.nav button:disabled{opacity:.35;cursor:default}
+footer{background:var(--g);color:#fff;font-size:13px;padding:14px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* 歷屆會考題 */
+.qf{display:flex;gap:6px;margin:6px 0 4px}
+.qf button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;color:var(--ink);min-height:40px}
+.qf button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.q.gsat .qh b{background:var(--o)}
+.exam h3{font-family:'Noto Serif TC',serif;color:var(--g);font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.exam h3 small{font-size:13px;font-weight:500;color:var(--soft)}
+.exam .src{font-size:12.5px;color:var(--soft);margin:4px 0 12px}
+.qs{display:flex;flex-direction:column;gap:14px}
+.q{background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(40,40,20,.10);padding:12px 12px 14px}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:6px 8px;margin-bottom:8px;flex-wrap:wrap}
+.qh b{white-space:nowrap;background:var(--g);color:#fff;font-size:14px;padding:4px 10px;border-radius:999px}
+.qh span{font-size:13px;color:var(--soft)}
+.q img{display:block;width:100%;max-width:760px;height:auto}
+.q details{margin-bottom:8px;border:1px dashed var(--line);border-radius:6px;padding:6px 8px;background:var(--paper)}
+.q summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--o);min-height:32px;display:flex;align-items:center}
+.opts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.opts button{width:52px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-size:17px;font-weight:700;color:var(--ink)}
+.opts button.ok{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+.opts button.no{background:#c8402c;border-color:#c8402c;color:#fff}
+.opts .peek{width:auto;padding:0 14px;font-size:14px;color:var(--soft)}
+.ansbox{margin-top:10px;border-left:0;background:#f1f6f2;border-radius:8px;padding:10px 12px;font-size:15.5px;line-height:1.65}
+.ansbox strong{color:var(--g)}
+.ansbox button{margin-top:8px;border:0;background:var(--g);color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;min-height:40px}
+.q img{cursor:zoom-in}
+.tip{font-size:12.5px;color:var(--soft);margin-top:4px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(48,40,30,.96);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lbbar{display:flex;gap:8px;padding:10px;justify-content:flex-end;align-items:center;color:#fff}
+.lbbar span{margin-right:auto;font-weight:700;font-size:14px}
+.lbbar button{border:0;background:#fff;color:var(--g);border-radius:8px;min-width:44px;height:42px;padding:0 12px;font-weight:700;font-size:16px}
+.lbbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.lbbody img{display:block;height:auto;max-width:none}
+.ch{margin-top:6px;font-size:13.5px;color:var(--o);font-weight:700}
+.ab{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ab a{margin-top:8px;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--g);color:var(--g);font-size:14px;font-weight:700;text-decoration:none;background:#fff}
+.score{font-size:14px;color:var(--g);font-weight:700}
+.subhd{flex-basis:100%;font-family:'Noto Serif TC',serif;font-weight:900;color:var(--o);font-size:14px;margin-top:6px}
+.gal{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:14px}
+.galin{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:760px){.galin{grid-template-columns:minmax(0,2fr) minmax(0,5fr)}}
+.galcover{width:100%;height:auto;display:block;box-shadow:0 6px 18px rgba(80,60,30,.15);transform:rotate(-1deg)}
+.gal h3{font-family:'Noto Serif TC',serif;color:var(--g);font-size:20px;font-weight:900;margin-bottom:6px}
+.gal p{font-size:15px;color:var(--soft);line-height:1.7;margin-bottom:12px}
+.galgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.galgrid button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.galgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%;display:block}
+.galgrid span{font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+.galgrid i{font-family:'Noto Serif TC',serif;font-style:italic;font-weight:400;color:var(--o);font-size:12px;display:block}
+[hidden]{display:none!important}
+/* 填圖練習 */
+.quiz .stage text{fill:transparent!important;stroke:transparent!important;cursor:pointer}
+.quiz .stage text.show{fill:var(--o)!important;stroke:#fff!important}
+.quiz .stage text.hit{pointer-events:all}
+.loading{padding:60px 0;text-align:center;color:var(--soft)}
+/* 全螢幕 */
+.full{position:fixed;inset:0;z-index:50;background:#3a3129;display:flex;flex-direction:column;padding:10px}
+.full .viewer{flex:1;border-radius:6px}
+.full .stage{position:absolute;left:0;top:0}
+.fullbar{display:none}
+.full .legend,.full .hint{display:none}
+.full #quizinfo{color:#cfe0d8!important}
+.full .fullbar{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:2px 4px 10px;gap:8px}
+.fullbar button{border:0;background:#fff;color:var(--g);border-radius:8px;padding:8px 14px;font-weight:700;min-height:40px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="petals" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="30" cy="48" rx="5.2" ry="8.8" transform="rotate(142 30 48)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.8"/><ellipse cx="140" cy="18.8" rx="4.0" ry="5.2" transform="rotate(39 140 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="140" cy="18.8" rx="4.0" ry="5.2" transform="rotate(111 140 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="140" cy="18.8" rx="4.0" ry="5.2" transform="rotate(183 140 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="140" cy="18.8" rx="4.0" ry="5.2" transform="rotate(255 140 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="140" cy="18.8" rx="4.0" ry="5.2" transform="rotate(327 140 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><circle cx="140" cy="24" r="1.5" fill="#c98f63"/><ellipse cx="300" cy="11.1" rx="5.2" ry="6.9" transform="rotate(65 300 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="300" cy="11.1" rx="5.2" ry="6.9" transform="rotate(137 300 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="300" cy="11.1" rx="5.2" ry="6.9" transform="rotate(209 300 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="300" cy="11.1" rx="5.2" ry="6.9" transform="rotate(281 300 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="300" cy="11.1" rx="5.2" ry="6.9" transform="rotate(353 300 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><circle cx="300" cy="18" r="2.0" fill="#c98f63"/><ellipse cx="480" cy="30" rx="3.6" ry="6.1" transform="rotate(156 480 30)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.8"/><ellipse cx="640" cy="18.3" rx="4.4" ry="5.7" transform="rotate(40 640 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="640" cy="18.3" rx="4.4" ry="5.7" transform="rotate(112 640 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="640" cy="18.3" rx="4.4" ry="5.7" transform="rotate(184 640 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="640" cy="18.3" rx="4.4" ry="5.7" transform="rotate(256 640 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="640" cy="18.3" rx="4.4" ry="5.7" transform="rotate(328 640 24)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><circle cx="640" cy="24" r="1.7" fill="#c98f63"/><ellipse cx="800" cy="28.3" rx="5.9" ry="7.7" transform="rotate(9 800 36)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="800" cy="28.3" rx="5.9" ry="7.7" transform="rotate(81 800 36)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="800" cy="28.3" rx="5.9" ry="7.7" transform="rotate(153 800 36)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="800" cy="28.3" rx="5.9" ry="7.7" transform="rotate(225 800 36)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="800" cy="28.3" rx="5.9" ry="7.7" transform="rotate(297 800 36)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><circle cx="800" cy="36" r="2.2" fill="#c98f63"/><ellipse cx="950" cy="60" rx="4.6" ry="7.9" transform="rotate(210 950 60)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.8"/><ellipse cx="970" cy="233.1" rx="5.2" ry="6.9" transform="rotate(29 970 240)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="970" cy="233.1" rx="5.2" ry="6.9" transform="rotate(101 970 240)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="970" cy="233.1" rx="5.2" ry="6.9" transform="rotate(173 970 240)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="970" cy="233.1" rx="5.2" ry="6.9" transform="rotate(245 970 240)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="970" cy="233.1" rx="5.2" ry="6.9" transform="rotate(317 970 240)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><circle cx="970" cy="240" r="2.0" fill="#c98f63"/><ellipse cx="960" cy="426.9" rx="3.9" ry="5.1" transform="rotate(62 960 432)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="960" cy="426.9" rx="3.9" ry="5.1" transform="rotate(134 960 432)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="960" cy="426.9" rx="3.9" ry="5.1" transform="rotate(206 960 432)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="960" cy="426.9" rx="3.9" ry="5.1" transform="rotate(278 960 432)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="960" cy="426.9" rx="3.9" ry="5.1" transform="rotate(350 960 432)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><circle cx="960" cy="432" r="1.5" fill="#c98f63"/><ellipse cx="900" cy="564" rx="4.2" ry="7.3" transform="rotate(195 900 564)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.8"/><ellipse cx="700" cy="569.2" rx="5.2" ry="6.8" transform="rotate(49 700 576)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="700" cy="569.2" rx="5.2" ry="6.8" transform="rotate(121 700 576)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="700" cy="569.2" rx="5.2" ry="6.8" transform="rotate(193 700 576)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="700" cy="569.2" rx="5.2" ry="6.8" transform="rotate(265 700 576)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="700" cy="569.2" rx="5.2" ry="6.8" transform="rotate(337 700 576)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><circle cx="700" cy="576" r="2.0" fill="#c98f63"/><ellipse cx="460" cy="563.1" rx="5.2" ry="6.9" transform="rotate(46 460 570)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="460" cy="563.1" rx="5.2" ry="6.9" transform="rotate(118 460 570)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="460" cy="563.1" rx="5.2" ry="6.9" transform="rotate(190 460 570)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="460" cy="563.1" rx="5.2" ry="6.9" transform="rotate(262 460 570)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="460" cy="563.1" rx="5.2" ry="6.9" transform="rotate(334 460 570)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><circle cx="460" cy="570" r="2.0" fill="#c98f63"/><ellipse cx="240" cy="576" rx="3.7" ry="6.3" transform="rotate(256 240 576)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.8"/><ellipse cx="40" cy="533.0" rx="5.3" ry="7.0" transform="rotate(36 40 540)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="40" cy="533.0" rx="5.3" ry="7.0" transform="rotate(108 40 540)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="40" cy="533.0" rx="5.3" ry="7.0" transform="rotate(180 40 540)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="40" cy="533.0" rx="5.3" ry="7.0" transform="rotate(252 40 540)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="40" cy="533.0" rx="5.3" ry="7.0" transform="rotate(324 40 540)" fill="#f6dccf" stroke="#7a6550" stroke-width="0.9"/><circle cx="40" cy="540" r="2.0" fill="#c98f63"/><ellipse cx="30" cy="322.5" rx="5.7" ry="7.5" transform="rotate(34 30 330)" fill="#ffffff" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="30" cy="322.5" rx="5.7" ry="7.5" transform="rotate(106 30 330)" fill="#ffffff" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="30" cy="322.5" rx="5.7" ry="7.5" transform="rotate(178 30 330)" fill="#ffffff" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="30" cy="322.5" rx="5.7" ry="7.5" transform="rotate(250 30 330)" fill="#ffffff" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="30" cy="322.5" rx="5.7" ry="7.5" transform="rotate(322 30 330)" fill="#ffffff" stroke="#7a6550" stroke-width="0.9"/><circle cx="30" cy="330" r="2.2" fill="#c98f63"/><ellipse cx="20" cy="180" rx="4.1" ry="7.1" transform="rotate(89 20 180)" fill="#ffffff" stroke="#7a6550" stroke-width="0.8"/><ellipse cx="550" cy="10.7" rx="5.5" ry="7.3" transform="rotate(18 550 18)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="550" cy="10.7" rx="5.5" ry="7.3" transform="rotate(90 550 18)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="550" cy="10.7" rx="5.5" ry="7.3" transform="rotate(162 550 18)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="550" cy="10.7" rx="5.5" ry="7.3" transform="rotate(234 550 18)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="550" cy="10.7" rx="5.5" ry="7.3" transform="rotate(306 550 18)" fill="#fbeee6" stroke="#7a6550" stroke-width="0.9"/><circle cx="550" cy="18" r="2.1" fill="#c98f63"/><ellipse cx="880" cy="11.3" rx="5.1" ry="6.7" transform="rotate(63 880 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="880" cy="11.3" rx="5.1" ry="6.7" transform="rotate(135 880 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="880" cy="11.3" rx="5.1" ry="6.7" transform="rotate(207 880 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="880" cy="11.3" rx="5.1" ry="6.7" transform="rotate(279 880 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><ellipse cx="880" cy="11.3" rx="5.1" ry="6.7" transform="rotate(351 880 18)" fill="#f1cdbd" stroke="#7a6550" stroke-width="0.9"/><circle cx="880" cy="18" r="1.9" fill="#c98f63"/></svg>
+  <div class="heroin">
+    <figure class="art"><img src="img/hero.jpg" alt="手繪插畫：閉眼的長辮少女，身旁飄著白色與淡粉色的小花"></figure>
+    <div class="ht">
+      <div class="brand"><span>董軾社會</span><span>地理圖輯系列</span><span>會考總複習</span></div>
+      <h1>世界<em>九大</em><br>主題地圖集</h1>
+      <p class="lede">以國中地理課程為核心，把分散在各冊課本的重點整合成九張主題地圖。可以縮放、拖曳、遮住地名做填圖練習，每張圖下方附歷屆會考與學測考題及解析。</p>
+      <nav class="topics" id="topics" aria-label="九大主題"></nav>
+    </div>
+  </div>
+</header>
+<div class="tabbar"><nav class="tabs" id="tabs" role="tablist" aria-label="主題地圖"></nav></div>
+<main>
+  <div class="head">
+    <div><div class="kicker" id="kicker"></div><h2 id="title"></h2><p id="desc"></p></div>
+    <div class="tag" id="tag"></div>
+  </div>
+  <section class="card" id="mapcard">
+    <div class="fullbar"><span id="fulltitle" style="font-weight:700"></span><button id="exitfull">關閉全螢幕</button></div>
+    <div class="sub" id="sub"></div>
+    <div class="toolbar">
+      <button class="toggle" id="quiz" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        填圖練習
+      </button>
+      <button class="ghost" id="revealAll" hidden>全部顯示</button>
+      <button class="ghost" id="hideAll" hidden>重新遮住</button>
+      <span id="quizinfo" style="font-size:13px;color:var(--soft)"></span>
+    </div>
+    <div class="viewer" id="viewer">
+      <div class="ctrls">
+        <button id="zin" aria-label="放大"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button id="zout" aria-label="縮小"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button id="zreset" aria-label="還原"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+        <button id="zfull" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <div class="stage" id="stage"><div class="loading">地圖載入中…</div></div>
+      <div class="zoomlv" id="zlv">100%</div>
+    </div>
+    <div class="hint"><span id="caption"></span><span>點兩下放大・拖曳移動</span></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section class="gal" id="gallery" hidden>
+    <div class="galin">
+      <img class="galcover" id="galcover" alt="世界區域氣候圖輯封面">
+      <div>
+        <h3>世界區域氣候圖輯</h3>
+        <p>12 張區域氣候圖，加上一張世界氣候總圖。點下面的地區，就會在上方的地圖框中打開，一樣可以縮放和全螢幕。</p>
+        <div class="galgrid" id="galgrid"></div>
+      </div>
+    </div>
+  </section>
+  <section class="pts"><h3>會考重點</h3><ol id="points"></ol></section>
+  <section class="exam">
+    <h3>歷屆考題 <small id="qcount"></small></h3>
+    <div class="qf" id="qf" role="group" aria-label="篩選考試"><button data-f="全部" aria-pressed="true">全部</button><button data-f="會考" aria-pressed="false">會考</button><button data-f="學測" aria-pressed="false">學測</button></div>
+    <p class="src">試題來源：國中教育會考 108–115 年社會科（心測中心公開試題）、大學學科能力測驗 111–115 學年度社會考科（大考中心公開試題）。會考題的解析已參考翰林出版的歷屆解析卷核對；學測題的解析由本頁撰寫，只收與九大主題相關的選擇題。</p>
+    <div class="score" id="score"></div>
+    <div class="qs" id="qs"></div>
+  </section>
+  <div class="lb" id="lb" hidden role="dialog" aria-label="放大看題目">
+    <div class="lbbar"><span id="lbt"></span><button id="lbm" aria-label="縮小">−</button><button id="lbp" aria-label="放大">＋</button><button id="lbx">關閉</button></div>
+    <div class="lbbody" id="lbb"><img id="lbi" alt=""></div>
+  </div>
+  <div class="nav"><button id="prev">‹ 上一張</button><button id="next">下一張 ›</button></div>
+</main>
+<footer style="background:var(--g)"><span>董軾社會 製圖｜底圖資料：Natural Earth</span><span>世界九大主題地圖集</span></footer>
+<script>
+const META = {"01": {"legend": [["line", "#c8402c", "赤道（0°，南北半球分界）"], ["dash", "#d98a1f", "南、北回歸線（23.5°）"], ["dash", "#2364a8", "南、北極圈（66.5°）"], ["line", "#1f4a3a", "本初子午線（0°）"], ["dash", "#7a3fa0", "180°經線"], ["star", "#c8402c", "臺灣位置"]], "points": ["北回歸線通過臺灣嘉義、花蓮，臺灣南部位於熱帶、北部位於副熱帶", "南北回歸線之間為熱帶；極圈以內有永晝、永夜", "東西經各 180°，以本初子午線為 0°；經線長度都相等", "赤道是最長的緯線；緯度愈高，緯線愈短", "東西半球常以 20°W 與 160°E 為界，臺灣位在東半球、北半球"]}, "02": {"legend": [["sw", "#f2c36b", "東亞"], ["sw", "#a9d38a", "東南亞"], ["sw", "#f0a07a", "南亞"], ["sw", "#d8c7a3", "中亞"], ["sw", "#e8d48a", "西亞與北非"], ["sw", "#c9b3dc", "俄羅斯"], ["sw", "#9cc3e0", "歐洲"], ["sw", "#e7a9b5", "北美"], ["sw", "#9fd4c3", "中南美"], ["sw", "#c3d98d", "大洋洲"], ["sw", "#e6b88a", "漠南非洲"]], "points": ["面積前三大：俄羅斯、加拿大、美國／中國；人口最多：印度、中國", "東南亞＝中南半島（越、寮、柬、泰、緬）＋南洋群島（菲、印尼、馬來西亞、汶萊等）", "俄羅斯橫跨歐亞，以烏拉山為歐亞界線；土耳其也橫跨歐亞", "以色列為猶太國家；新加坡扼守麻六甲海峽，是重要轉口港", "中南美多數國家通行西班牙語，巴西通行葡萄牙語"]}, "03": {"legend": [["cross", "#c8402c", "重要海峽"], ["sq", "#d98a1f", "重要運河"], ["text", "#2f6f8f", "海、灣、洋（斜體）"]], "points": ["麻六甲海峽：連接印度洋與太平洋（南海），東亞進口石油的必經要道", "荷姆茲海峽：波斯灣石油輸出的咽喉；曼德海峽連接紅海與亞丁灣", "蘇伊士運河：連接地中海與紅海，歐亞航線不必繞行非洲好望角", "巴拿馬運河：連接大西洋與太平洋，不必繞行南美洲麥哲倫海峽", "直布羅陀海峽連接地中海與大西洋；土耳其海峽是黑海唯一出海口", "白令海峽：分隔亞洲與北美洲（俄羅斯與美國阿拉斯加）"]}, "04": {"legend": [["line", "#c8402c", "聚合（擠壓）型交界：海溝、島弧、褶曲山脈"], ["line", "#e07b1a", "張裂型交界：中洋脊、裂谷"], ["dash", "#2f8a4a", "錯動型交界：轉形斷層"], ["dot2", "#8a4a1a", "東非大裂谷"], ["dot", "#8a6a3a", "山脈與高原"], ["tri", "#7a2a12", "著名火山"], ["star", "#8a2ab0", "重大地震"], ["dia", "#1f6f7a", "板塊交界相關資源（地熱、銅礦）"]], "points": ["臺灣位於歐亞板塊與菲律賓海板塊交界，屬環太平洋地震帶，地震、溫泉多", "環太平洋火山地震帶：全球約 80% 地震發生於此，日本、菲律賓、印尼、智利皆在帶上", "板塊擠壓形成褶曲山脈：喜馬拉雅山（印澳板塊撞歐亞板塊）、安地斯山、阿爾卑斯山", "板塊張裂：大西洋中洋脊（冰島位於其上）、東非大裂谷", "板塊交界帶地熱豐富：冰島、紐西蘭、菲律賓、印尼發展地熱發電；安地斯山區銅礦豐富（智利）"]}, "05": {"legend": [["arrowR", "#d4442e", "暖流"], ["arrowB", "#2364a8", "寒流（涼流）"], ["dot", "#c9a24a", "寒流沿岸沙漠"]], "legendb": [["pill", "#1f7a3a", "熱帶雨林"], ["pill", "#3a9a6a", "熱帶季風"], ["pill", "#9bbd3a", "熱帶莽原"], ["pill", "#d9a441", "沙漠"], ["pill", "#c9b04a", "溫帶草原"], ["pill", "#9a4aa0", "地中海型"], ["pill", "#2a7aa0", "溫帶海洋性"], ["pill", "#3a8a8a", "溫帶季風"], ["pill", "#5aa08a", "副熱帶季風"], ["pill", "#6a6ab0", "溫帶大陸性"], ["pill", "#7aa0c0", "寒帶（苔原、冰原）"], ["pill", "#8a6a4a", "高地"]], "points": ["暖流由低緯流向高緯，沿岸較溫暖多雨；寒流由高緯流向低緯，沿岸乾燥少雨", "寒流沿岸常形成沙漠：秘魯涼流—阿他加馬沙漠、本格拉涼流—那米比沙漠", "黑潮流經臺灣東部；北大西洋暖流讓西北歐冬季溫和，挪威北部港口冬季不結冰", "信風帶大陸西岸多沙漠；副熱帶高壓籠罩是撒哈拉、阿拉伯沙漠的成因", "地中海型氣候：夏乾冬雨，分布於 30°–40° 大陸西岸；溫帶海洋性：西風帶大陸西岸", "季風氣候以東亞、南亞、東南亞最典型：夏季濕熱、冬季乾冷"]}, "06": {"legend": [["pill", "#3a9a5a", "稻作農業"], ["pill", "#d9a441", "商業性穀物農業"], ["pill", "#8a9a3a", "混合農業"], ["pill", "#4a8ac0", "酪農業"], ["pill", "#9a4aa0", "地中海型農業"], ["pill", "#c8402c", "熱帶栽培業"], ["pill", "#a0784a", "游牧業"], ["pill", "#7a4a2a", "商業性畜牧業"], ["pill", "#2a9a9a", "綠洲農業"], ["pill", "#5a7a2a", "游耕"]], "points": ["季風亞洲：夏季高溫多雨，適合稻作，人口稠密、勞力密集的集約農業", "商業性穀物農業：美、加、阿根廷、澳洲地廣人稀，大規模機械化種植小麥、玉米", "熱帶栽培業（農園）：殖民時期發展，單一作物外銷，如咖啡、可可、油棕、橡膠", "地中海型農業：夏乾冬雨，種植耐旱的葡萄、橄欖、柑橘（冬季種小麥）", "游牧：乾燥或高寒地區逐水草而居（蒙古、阿拉伯、青藏）；綠洲農業仰賴河水、地下水", "西歐混合農業結合作物與牲畜；紐西蘭、丹麥、荷蘭以酪農業聞名"]}, "07": {"legend": [["dot", "#222", "石油"], ["ring", "#2364a8", "天然氣"], ["sq", "#5a4a3a", "煤"], ["tri", "#b0402a", "鐵"], ["dia", "#c87a2a", "銅"], ["star", "#d4a520", "金"], ["dia", "#7a6aa8", "銀與鑽石"], ["cross", "#2a8a8a", "其他（高中延伸）"]], "points": ["波斯灣地區石油蘊藏量最豐富，透過荷姆茲海峽輸出，是重要的國際戰略區", "俄羅斯為天然氣大國，透過管線輸往歐洲；北海油田位於英國與挪威之間", "工業革命時期煤鐵礦相近處形成工業區：英國中部、德國魯爾區、美國阿帕拉契", "澳洲、巴西鐵礦豐富，大量出口至中國、日本等鋼鐵工業國", "智利為世界最大產銅國；中國是稀土最大生產國；鋰三角供應電池原料", "南非盛產黃金、鑽石；漠南非洲礦產豐富，但多以原料出口為主"]}, "08": {"legend": [["star", "#c8402c", "全球城市"], ["sq", "#2364a8", "港口與轉口貿易"], ["ring", "#1f4a3a", "政治與國際組織"], ["dia", "#9a4aa0", "宗教聖城"], ["tri", "#5a4a3a", "工業城市"], ["dot", "#d98a1f", "高科技城市"], ["cross", "#2a9a9a", "首要型城市"], ["tri", "#3a8a3a", "熱帶高地都市"], ["dot", "#b08a2a", "綠洲都市"], ["ring", "#2a6aba", "運河及海峽都市"], ["sq", "#d0602a", "經濟特區都市"], ["dia", "#a0782a", "觀光與文化古都"], ["sq", "#7a4ab0", "跨國邊境加工都市"], ["ell", "#f2c36b", "大都市帶"]], "points": ["全球城市（世界城市）：紐約、倫敦、東京、巴黎，是金融、跨國企業總部與資訊中心", "轉口貿易港：新加坡、香港、鹿特丹位於航線要衝；杜拜兼具轉口與觀光", "計畫首都：華盛頓、坎培拉、巴西利亞皆為政治中心而規劃", "宗教聖城：麥加（伊斯蘭）、梵蒂岡（天主教）、耶路撒冷（三教聖地）、瓦拉納西（印度教）、拉薩（藏傳佛教）", "首要型城市：首都人口遠大於第二大城，如曼谷、墨西哥城，常見於開發中國家", "大都市帶：美國東北（波士頓—華盛頓）、日本東海道、西歐、長江與珠江三角洲"]}, "09": {"legend": [["sw", "#e8b04a", "天主教"], ["sw", "#9cc76a", "新教"], ["sw", "#8fb0d8", "東正教"], ["sw", "#4f9a6a", "伊斯蘭教遜尼派"], ["sw", "#2a6a4a", "伊斯蘭教什葉派"], ["sw", "#e07a4a", "印度教"], ["sw", "#f2d35b", "上座部佛教"], ["sw", "#c99a3a", "藏傳佛教"], ["sw", "#e9d3c0", "東亞多元信仰"], ["sw", "#6a7ad0", "猶太教"], ["sw", "#c8c0b0", "多元並存"], ["dia", "#7a1a5a", "宗教聖地"]], "points": ["三大世界性宗教：基督教、伊斯蘭教、佛教；印度教、猶太教為民族性宗教", "基督教三大派：天主教（南歐、中南美、菲律賓）、新教（北歐、英美澳）、東正教（東歐、俄羅斯）", "伊斯蘭教分布於西亞、北非、中亞及印尼、馬來西亞、孟加拉、巴基斯坦；伊朗、伊拉克以什葉派為主", "佛教：上座部（南傳）在中南半島、斯里蘭卡；藏傳在西藏、蒙古；大乘傳入東亞", "印度教盛行於印度、尼泊爾，重視恆河與種姓制度；耶路撒冷為猶太教、基督教、伊斯蘭教共同聖地", "以國家主要宗教著色（示意），同一國內常有多種宗教並存"]}, "extra": {"02c": [["sw", "#e8c06a", "亞洲"], ["sw", "#93b8d8", "歐洲"], ["sw", "#dc9a86", "非洲"], ["sw", "#9cc39a", "北美洲"], ["sw", "#bca6d6", "南美洲"], ["sw", "#8ccbc0", "大洋洲"]], "pop": [["sw", "#f4efdc", "每平方公里 10 人以下"], ["sw", "#f1d9b5", "每平方公里 10–50 人"], ["sw", "#e8b88f", "每平方公里 50–100 人"], ["sw", "#d38a6a", "每平方公里 100–300 人"], ["sw", "#a8524a", "每平方公里 300 人以上"], ["dash", "#7a1a3a", "胡煥庸線"]], "06c": [["dot", "#c99a1a", "糧食作物"], ["sq", "#b0402a", "熱帶及副熱帶作物"], ["dia", "#8a3a9a", "地中海型作物"], ["tri", "#2a8a8a", "其他經濟作物"], ["ring", "#6a4a2a", "畜牧業"], ["dash", "#9a2a2a", "秦嶺—淮河（稻麥分界）"]]}};
+const TOPICS = [
+ {k:'01',t:'世界地理定位與關鍵經緯線',tag:'經緯線與五帶',d:'先找到赤道、回歸線與本初子午線，就能替世界上任何地點定位。',maps:[['01','經緯線與海陸分布'],['u-01','董軾社會版']]},
+ {k:'02',t:'世界重要國家分布',tag:'國家與地理分區',d:'依國中課本的地理分區上色，先認區域、再記國家。',maps:[['02','依課本分區'],['02c','依洲上色'],['02a','A 歐洲放大'],['02b','B 西亞與北非放大'],['pop','人口分布與自然環境'],['u-02','董軾社會版：國家'],['u-pop','董軾社會版：人口']]},
+ {k:'03',t:'世界重要海域、海峽與運河',tag:'航道咽喉',d:'海峽與運河是國際航運的咽喉，會考常與石油運輸、貿易路線一起考。',maps:[['03','世界'],['03a','A 歐洲—西亞航道'],['03b','B 東亞—東南亞海域'],['u-03','董軾社會版']]},
+ {k:'04',t:'世界板塊、地震、火山與礦產',tag:'板塊構造',d:'地震、火山多集中在板塊交界帶，也帶來地熱與金屬礦產。',maps:[['04','板塊、山脈與火山地震帶'],['u-04','董軾社會版']]},
+ {k:'05',t:'世界氣候、洋流與行星風系',tag:'大氣與海洋',d:'行星風系推動洋流，氣壓帶與洋流共同決定各地氣候。',maps:[['05','洋流'],['05b','氣候類型'],['05w','行星風系（示意）'],['u-05','董軾社會版'],['c-world','世界氣候總圖'],['c-china','中國'],['c-nea','東北亞'],['c-sea','東南亞'],['c-sa','南亞'],['c-wa','西亞'],['c-wana','西亞與北非'],['c-africa','非洲'],['c-europe','歐洲'],['c-russia','俄羅斯與北亞'],['c-na','北美洲'],['c-csa','中南美洲'],['c-anz','澳洲與紐西蘭']]},
+ {k:'06',t:'世界主要農牧業分布',tag:'農業類型',d:'氣候決定能種什麼；人口、資本與市場決定怎麼種。',maps:[['06','農業類型'],['06c','主要作物與畜牧'],['u-06','董軾社會版']]},
+ {k:'07',t:'世界主要礦產與能源分布',tag:'資源分布',d:'能源與礦產分布不均，造就了國際貿易與戰略要地。',maps:[['07','礦產與能源分布'],['u-07','董軾社會版']]},
+ {k:'08',t:'世界重要都市類型分布',tag:'都市機能',d:'依主要機能認識都市：全球城市、港口、首都、宗教聖城與科技城市。',maps:[['08','世界'],['08b','歐洲放大'],['u-08','董軾社會版']]},
+ {k:'09',t:'世界主要宗教分布',tag:'宗教文化',d:'以各國主要宗教著色，搭配聖地位置記憶宗教的發源與傳播。',maps:[['09','宗教分布（以國家主要宗教示意）'],['u-09','董軾社會版']]},
+];
+const $ = id => document.getElementById(id);
+const CIMG = n => 'clim/'+n+'.jpg';
+const UIMG = n => 'own/'+n+'.jpg';
+const REGIONS = [['china','中國','China'],['nea','東北亞','Northeast Asia'],['sea','東南亞','Southeast Asia'],['sa','南亞','South Asia'],['wa','西亞','West Asia'],['wana','西亞與北非','West Asia & North Africa'],['africa','非洲','Africa'],['europe','歐洲','Europe'],['russia','俄羅斯與北亞','Russia & North Asia'],['na','北美洲','North America'],['csa','中南美洲','Central & South America'],['anz','澳洲與紐西蘭','Australia & New Zealand']];
+const store = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+const cache = {};
+let cur = 0, curMap = null, quiz = false;
+
+function icon(kind,c){
+  let s='<svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true">';
+  const m={line:`<line x1="1" y1="8" x2="25" y2="8" stroke="${c}" stroke-width="3"/>`,dash:`<line x1="1" y1="8" x2="25" y2="8" stroke="${c}" stroke-width="2.5" stroke-dasharray="6 3"/>`,dot2:`<line x1="1" y1="8" x2="25" y2="8" stroke="${c}" stroke-width="2.5" stroke-dasharray="2 3"/>`,sw:`<rect x="3" y="1" width="20" height="14" rx="2" fill="${c}" stroke="#bbb"/>`,pill:`<rect x="1" y="2" width="24" height="12" rx="6" fill="${c}"/>`,ell:`<ellipse cx="13" cy="8" rx="11" ry="6" fill="${c}" fill-opacity=".6" stroke="#d98a1f"/>`,dot:`<circle cx="13" cy="8" r="6" fill="${c}"/>`,ring:`<circle cx="13" cy="8" r="6" fill="#fff" stroke="${c}" stroke-width="2"/><circle cx="13" cy="8" r="2.5" fill="${c}"/>`,cross:`<circle cx="13" cy="8" r="6" fill="#fff" stroke="${c}" stroke-width="2"/><path d="M9.5 8h7M13 4.5v7" stroke="${c}" stroke-width="2"/>`,sq:`<rect x="7" y="2" width="12" height="12" fill="${c}"/>`,tri:`<path d="M13 1L20 14H6Z" fill="${c}"/>`,dia:`<path d="M13 0L19 8L13 16L7 8Z" fill="${c}"/>`,star:`<path d="M13 1l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L5.8 6.2l5-.6Z" fill="${c}"/>`,arrowR:`<line x1="1" y1="8" x2="19" y2="8" stroke="${c}" stroke-width="3"/><path d="M18 3L25 8L18 13Z" fill="${c}"/>`,text:`<text x="13" y="12" font-size="12" font-style="italic" fill="${c}" text-anchor="middle" font-weight="700">海</text>`};
+  m.arrowB=m.arrowR;
+  return s+(m[kind]||'')+'</svg>';
+}
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function buildTabs(){
+  $('tabs').innerHTML = TOPICS.map((t,i)=>`<button class="tab" role="tab" aria-selected="false" data-i="${i}"><b>${t.k}</b>${esc(t.t.replace(/^世界/,''))}</button>`).join('');
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b) go(+b.dataset.i);});
+  $('topics').innerHTML = TOPICS.map((t,i)=>`<a href="#${t.k}" data-i="${i}"><b>${t.k}</b>${esc(t.t.replace(/^世界/,''))}</a>`).join('');
+  $('topics').addEventListener('click',e=>{const a=e.target.closest('a'); if(!a) return; e.preventDefault(); go(+a.dataset.i); document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'});});
+}
+function go(i, mapKey){
+  cur = Math.max(0,Math.min(TOPICS.length-1,i));
+  const t = TOPICS[cur];
+  document.querySelectorAll('.tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===cur); if(j===cur) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});
+  $('kicker').textContent = '主題 '+t.k; $('title').textContent = t.t; $('desc').textContent = t.d; $('tag').textContent = t.tag;
+  $('sub').innerHTML = t.maps.length>1 ? t.maps.map(([k,n])=>(k==='c-world'?'<span class="subhd">世界區域氣候圖輯</span>':'')+(k.startsWith('u-')&&!t.maps.some(x=>x[0].startsWith('u-')&&t.maps.indexOf(x)<t.maps.findIndex(y=>y[0]===k))?'<span class="subhd">董軾社會版（對照用）</span>':'')+`<button data-k="${k}" aria-pressed="false">${esc(n)}</button>`).join('') : '';
+  $('gallery').hidden = t.k!=='05';
+  $('sub').hidden = t.maps.length<2;
+  const m = META[t.k];
+  $('points').innerHTML = m.points.map(p=>`<li><span>${esc(p)}</span></li>`).join('');
+  $('prev').disabled = cur===0; $('next').disabled = cur===TOPICS.length-1;
+  store.set('atlas-topic', String(cur));
+  if (typeof renderQs==='function' && QS) renderQs();
+  location.hash = t.k;
+  showMap(mapKey || t.maps[0][0]);
+}
+function legendFor(k){
+  const t = TOPICS[cur], m = META[t.k];
+  if (k==='05b') return m.legendb;
+  if (META.extra[k]) return META.extra[k];
+  if (k==='05w') return [['line','#b5532a','高壓帶 H'],['line','#2364a8','低壓帶 L'],['arrowR','#555','風向']];
+  return m.legend;
+}
+async function showMap(k){
+  curMap = k;
+  const t = TOPICS[cur];
+  document.querySelectorAll('#sub button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===k));
+  const name = (t.maps.find(x=>x[0]===k)||[])[1];
+  $('caption').textContent = t.k+'｜'+name; $('fulltitle').textContent = t.t+'｜'+name;
+  $('legend').innerHTML = legendFor(k).map(([kind,c,txt])=>`<div>${icon(kind,c)}<span>${esc(txt)}</span></div>`).join('');
+  $('stage').innerHTML = '<div class="loading">地圖載入中…</div>';
+  try{
+    const raster = k.startsWith('c-') || k.startsWith('u-');
+    $('quiz').hidden = raster; $('legend').hidden = raster;
+    if(raster){
+      if(quiz) $('quiz').onclick();
+      const im = new Image(); im.alt = name+'氣候圖'; im.src = k.startsWith('u-') ? UIMG(k.slice(2)) : CIMG(k.slice(2)); im.draggable = false;
+      await im.decode().catch(()=>{});
+      if (curMap!==k) return;
+      $('stage').innerHTML=''; $('stage').appendChild(im); im.style.cssText='display:block;width:100%;height:auto;margin-bottom:'+(innerWidth<700&&!card.classList.contains('full')?'48px':'0');
+      if(card.classList.contains('full')) fitFull(); else resetView();
+      return;
+    }
+    if(!cache[k]){ const r = await fetch('maps/'+k+'.svg'); if(!r.ok) throw new Error(r.status); cache[k] = await r.text(); }
+    if (curMap!==k) return;
+    $('stage').innerHTML = cache[k];
+    const svg = $('stage').querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height');
+    prepQuiz(); resetView();
+  }catch(e){ $('stage').innerHTML = '<div class="loading">地圖載入失敗，請重新整理頁面。</div>'; }
+}
+$('sub').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) showMap(b.dataset.k);});
+$('prev').onclick=()=>{go(cur-1); window.scrollTo({top:0,behavior:'smooth'});};
+$('next').onclick=()=>{go(cur+1); window.scrollTo({top:0,behavior:'smooth'});};
+
+/* ---------- 縮放與拖曳 ---------- */
+const V = $('viewer'), S = $('stage');
+let s=1, tx=0, ty=0;
+function bounds(){ const w=V.clientWidth, h=V.clientHeight; const cw=S.offsetWidth*s, ch=S.offsetHeight*s; return {w,h,cw,ch}; }
+function clamp(){
+  const {w,h,cw,ch}=bounds();
+  tx = cw<=w ? (w-cw)/2 : Math.min(0,Math.max(w-cw,tx));
+  ty = ch<=h ? (h-ch)/2 : Math.min(0,Math.max(h-ch,ty));
+}
+function apply(){ clamp(); S.style.transform=`translate(${tx}px,${ty}px) scale(${s})`; $('zlv').textContent=Math.round(s*100)+'%'; }
+function zoomAt(f,cx,cy){ const ns=Math.min(10,Math.max(1,s*f)); const k=ns/s; tx=cx-(cx-tx)*k; ty=cy-(cy-ty)*k; s=ns; apply(); }
+function resetView(){ s=1; tx=0; ty=0; apply(); }
+function center(){ return [V.clientWidth/2, V.clientHeight/2]; }
+$('zin').onclick=()=>zoomAt(1.6,...center());
+$('zout').onclick=()=>zoomAt(1/1.6,...center());
+$('zreset').onclick=resetView;
+V.addEventListener('wheel',e=>{ e.preventDefault(); const r=V.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*0.0018), e.clientX-r.left, e.clientY-r.top); },{passive:false});
+const P=new Map(); let start=null, moved=0, lastTap=0;
+V.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.ctrls')) return;
+  V.setPointerCapture(e.pointerId); P.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0;
+  start = snap(); V.classList.add('drag');
+});
+function snap(){ const pts=[...P.values()]; if(pts.length>=2){ const [a,b]=pts; return {mode:2,d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,s,tx,ty}; } const p=pts[0]; return p?{mode:1,x:p.x,y:p.y,tx,ty}:null; }
+V.addEventListener('pointermove',e=>{
+  if(!P.has(e.pointerId)) return;
+  P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const pts=[...P.values()];
+  if(pts.length>=2 && start && start.mode===2){
+    const [a,b]=pts, d=Math.hypot(a.x-b.x,a.y-b.y), cx=(a.x+b.x)/2, cy=(a.y+b.y)/2, r=V.getBoundingClientRect();
+    const ns=Math.min(10,Math.max(1,start.s*d/start.d)), k=ns/start.s;
+    const ox=start.cx-r.left, oy=start.cy-r.top;
+    tx=ox-(ox-start.tx)*k+(cx-start.cx); ty=oy-(oy-start.ty)*k+(cy-start.cy); s=ns; moved+=10; apply();
+  } else if(start && start.mode===1){
+    const dx=e.clientX-start.x, dy=e.clientY-start.y; moved=Math.max(moved,Math.hypot(dx,dy));
+    tx=start.tx+dx; ty=start.ty+dy; apply();
+  }
+});
+function up(e){
+  if(!P.has(e.pointerId)) return;
+  P.delete(e.pointerId); start=snap(); if(!P.size) V.classList.remove('drag');
+  if(moved<6 && !P.size){
+    const now=Date.now(), r=V.getBoundingClientRect();
+    if(quiz){ const el=document.elementFromPoint(e.clientX,e.clientY); const tEl=el&&el.closest&&el.closest('#stage text'); if(tEl){ tEl.classList.toggle('show'); updateQuizInfo(); lastTap=0; return; } }
+    if(now-lastTap<320){ zoomAt(2,e.clientX-r.left,e.clientY-r.top); lastTap=0; } else lastTap=now;
+  }
+}
+V.addEventListener('pointerup',up); V.addEventListener('pointercancel',up);
+window.addEventListener('resize',apply);
+
+/* ---------- 全螢幕 ---------- */
+const card=$('mapcard');
+$('zfull').onclick=()=>{ card.classList.add('full'); document.body.style.overflow='hidden'; requestAnimationFrame(()=>{ fitFull(); }); };
+$('exitfull').onclick=()=>{ card.classList.remove('full'); document.body.style.overflow=''; S.style.width=''; resetView(); };
+function fitFull(){ const w=V.clientWidth, h=V.clientHeight, svg=S.querySelector('svg'), img=S.querySelector('img'); let ar; if(svg){ const vb=svg.viewBox.baseVal; ar=vb.height/vb.width; } else if(img&&img.naturalWidth){ ar=img.naturalHeight/img.naturalWidth; } else return; S.style.width = (h/w < ar ? h/ar : w)+'px'; resetView(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && card.classList.contains('full')) $('exitfull').onclick(); });
+
+/* ---------- 填圖練習 ---------- */
+function prepQuiz(){
+  S.querySelectorAll('text').forEach(t=>{ if(t.textContent.trim()) t.classList.add('hit'); });
+  if(card.classList.contains('full')) fitFull();
+  updateQuizInfo();
+}
+function updateQuizInfo(){
+  if(!quiz){ $('quizinfo').textContent=''; return; }
+  const all=S.querySelectorAll('text.hit').length, shown=S.querySelectorAll('text.hit.show').length;
+  $('quizinfo').textContent = `點空白的標籤位置翻開答案（已翻開 ${shown} / ${all}）`;
+}
+$('quiz').onclick=()=>{
+  quiz=!quiz; V.classList.toggle('quiz',quiz); card.classList.toggle('quiz',quiz);
+  $('quiz').setAttribute('aria-pressed',quiz); $('revealAll').hidden=!quiz; $('hideAll').hidden=!quiz;
+  S.querySelectorAll('text.show').forEach(t=>t.classList.remove('show')); updateQuizInfo();
+};
+$('revealAll').onclick=()=>{ S.querySelectorAll('text.hit').forEach(t=>t.classList.add('show')); updateQuizInfo(); };
+$('hideAll').onclick=()=>{ S.querySelectorAll('text.show').forEach(t=>t.classList.remove('show')); updateQuizInfo(); };
+
+
+/* ---------- 歷屆會考題 ---------- */
+const QS = {"01": [{"id": "113-33", "y": "113", "n": 33, "a": "D", "m": "01", "e": "跨太平洋的電纜，兩端一邊在東亞、一邊在美洲西岸。丁的西端 24.86°N、121.83°E 是臺灣東北部，東端 118.42°W 是美國洛杉磯，臺灣還能再連接東南亞。", "s": null, "c": null, "x": "會考"}, {"id": "110-19", "y": "110", "n": 19, "a": "B", "m": "01", "e": "雲嘉南濱海國家風景區在臺灣西南沿海，經度最西（約 120.1°E）。甲、丙在東部（121°E 以上），丁的 119.5°E 已在澎湖。", "s": null, "c": null, "x": "會考"}, {"id": "110-31", "y": "110", "n": 31, "a": "B", "m": "01", "e": "南、北半球季節相反。澳洲在南半球，秋季是 3～5 月，所以葡萄在 3、4 月採收。", "s": null, "c": null, "x": "會考"}, {"id": "109-1", "y": "109", "n": 1, "a": "B", "m": "01", "e": "郵戳上標著約 66.55°N，這正是北極圈的緯度。北極圈通過芬蘭北部（聖誕老人村所在的羅瓦涅米一帶），選項中只有芬蘭有北極圈通過。", "s": null, "c": null, "x": "會考"}, {"id": "109-18", "y": "109", "n": 18, "a": "B", "m": "01", "e": "想「再跨年一次」，就要飛往比雪梨更晚進入新年的地方，也就是更接近 180° 經線以東（西經）的都市。乙在 159.8°W，時間比雪梨晚將近一天，飛 6 小時多抵達時還沒跨年。", "s": null, "c": null, "x": "會考"}, {"id": "gs-113-54", "y": "113", "n": 54, "a": "A", "m": "01", "e": "加勒比海、約 70°W、20°N 的大島是伊斯巴紐拉島（甲），島的西部就是曾為法國蔗糖殖民地的海地。乙是新喀里多尼亞，丙是丹麥西蘭島，丁是澳洲塔斯馬尼亞。", "s": "gs-113-g54.png", "c": null, "x": "學測"}], "02": [{"id": "114-19", "y": "114", "n": 19, "a": "D", "m": "02", "e": "甲區域的人口金字塔底部很寬、頂端很尖，是高出生率、高死亡率的年輕型人口結構，最符合漠南非洲。", "s": null, "c": "第四冊 第六章 漠南非洲的產業與經濟發展", "x": "會考"}, {"id": "114-52", "y": "114", "n": 52, "a": "C", "m": "02", "e": "1982 年英國與阿根廷爆發福克蘭群島戰爭，阿根廷也聲稱擁有南喬治亞島的主權。", "s": "114-g52.png", "c": "第五冊 第四章 中南美洲", "x": "會考"}, {"id": "113-2", "y": "113", "n": 2, "a": "A", "m": "02", "e": "這些國家太依賴德國市場，降低風險的方法是產業轉型、分散出口對象。", "s": null, "c": null, "x": "會考"}, {"id": "113-4", "y": "113", "n": 4, "a": "A", "m": "02", "e": "使用人數第五名的語言是阿拉伯語，主要分布在西亞、北非，與伊斯蘭教傳播的範圍相符。", "s": null, "c": null, "x": "會考"}, {"id": "113-16", "y": "113", "n": 16, "a": "C", "m": "02", "e": "漠南非洲經濟發展與醫療條件較差，平均壽命最低，但人口成長快。圖中丙的平均壽命最低、人口增加多。", "s": null, "c": null, "x": "會考"}, {"id": "112-15", "y": "112", "n": 15, "a": "A", "m": "02", "e": "CPTPP 成員國之間會逐步廢除關稅，臺灣不是成員，出口到成員國越南時就沒有關稅優惠，會處於劣勢。", "s": null, "c": null, "x": "會考"}, {"id": "112-25", "y": "112", "n": 25, "a": "A", "m": "02", "e": "甲國的矩形很寬、很矮：人口多，但人均 GDP 低於世界平均，經濟規模中等，最符合印度。", "s": null, "c": null, "x": "會考"}, {"id": "110-30", "y": "110", "n": 30, "a": "C", "m": "02", "e": "看金字塔底部（0～14 歲）可以比出生率：亞洲人口最多（乙）、非洲出生率高（甲）、中南美洲次之（丁）。丙底部最窄、出生率最低，是少子化的歐洲。", "s": null, "c": null, "x": "會考"}, {"id": "109-16", "y": "109", "n": 16, "a": "B", "m": "02", "e": "依 2016 年資料，世界人口第一是中國、第二是印度，兩國都遠多於美國，所以印度放在中國與美國之間的「乙」。（現在印度已超越中國。）", "s": null, "c": null, "x": "會考"}, {"id": "109-33", "y": "109", "n": 33, "a": "A", "m": "02", "e": "各洲中只有歐洲人口預估會減少（7.41 億→7.26 億），反映少子化與高齡化。人口增加最多的甲是非洲。", "s": null, "c": null, "x": "會考"}, {"id": "108-4", "y": "108", "n": 4, "a": "A", "m": "02", "e": "從中國新疆烏魯木齊往西到伊朗德黑蘭，中間會經過哈薩克、烏茲別克、土庫曼等中亞國家。", "s": null, "c": null, "x": "會考"}, {"id": "108-43", "y": "108", "n": 43, "a": "C", "m": "02a", "e": "波羅的海上的最大島是德國的呂根島；東南部靠近奧地利的山區名城是新天鵝堡。兩者都在德國。", "s": null, "c": null, "x": "會考"}, {"id": "108-52", "y": "108", "n": 52, "a": "D", "m": "02", "e": "馬雅、阿茲提克古文明都在今天的墨西哥，墨西哥也是西班牙殖民時期重要的銀礦產地，多數人信仰天主教。", "s": null, "c": null, "x": "會考"}, {"id": "gs-114-18", "y": "114", "n": 18, "a": "A", "m": "pop", "e": "人口持續增加、戰亂不斷、經濟停滯，典型的南方國家人口轉型停在「早期擴張階段」：出生率一直很高，死亡率已下降。", "s": null, "c": null, "x": "學測"}, {"id": "gs-113-29", "y": "113", "n": 29, "a": "B", "m": "02a", "e": "乙的 GDP 最大（約 4 兆美元）是德國（西歐）；丁人均 GDP 最高、北歐的是瑞典；丙是南歐的西班牙；甲人均 GDP 遠低於歐盟平均、出口礦物燃料，是東歐國家。", "s": "gs-113-g29.png", "c": null, "x": "學測"}, {"id": "gs-112-53", "y": "112", "n": 53, "a": "A", "m": "pop", "e": "北歐國家出生率雖比東亞高，但仍是低出生率、低死亡率的已開發國家，人口轉型處於「低穩定階段」。", "s": "gs-112-g52.png", "c": null, "x": "學測"}], "03": [{"id": "115-16", "y": "115", "n": 16, "a": "A", "m": "03", "e": "全球暖化使北極海冰融化，北極航線（東北航道）可通航的時間變長，歐亞之間航程縮短，航行次數因此增加。", "s": null, "c": "第五冊 第六章 兩極地區與全球氣候變遷", "x": "會考"}, {"id": "114-27", "y": "114", "n": 27, "a": "D", "m": "03a", "e": "博斯普魯斯海峽船隻擁擠。新運河分擔航運流量後，船隻等候通過海峽的時間會減少。", "s": null, "c": "第四冊 第三章 西亞與北非的自然環境與文化", "x": "會考"}, {"id": "113-37", "y": "113", "n": 37, "a": "C", "m": "03", "e": "中巴經濟走廊（丙）從新疆經巴基斯坦通往印度洋港口，石油可以不經麻六甲海峽與南海運到中國。", "s": null, "c": null, "x": "會考"}, {"id": "112-26", "y": "112", "n": 26, "a": "B", "m": "03", "e": "巴拿馬與哥倫比亞交界的達連地區是熱帶雨林與沼澤，為了保護生態（也因為地形難行），一直沒有修建公路。", "s": null, "c": null, "x": "會考"}, {"id": "112-51", "y": "112", "n": 51, "a": "A", "m": "03a", "e": "1869 年蘇伊士運河開通後，歐洲船隻可以由地中海經紅海直接到印度洋，不必繞行非洲南端的好望角，開普敦的地位因此下降。", "s": "112-g49.png", "c": null, "x": "會考"}, {"id": "110-32", "y": "110", "n": 32, "a": "A", "m": "03a", "e": "萊茵河與多瑙河靠運河相連。表中貨運量最大的是荷蘭、德國、比利時，都在萊茵河流域；萊茵河從荷蘭注入北海。", "s": null, "c": null, "x": "會考"}, {"id": "109-43", "y": "109", "n": 43, "a": "D", "m": "03", "e": "隧道連接大西洋岸的阿根廷與太平洋岸的智利。阿根廷的貨物可以由陸路運到智利港口，再橫越太平洋往中國，不必繞行南美洲南端。", "s": null, "c": null, "x": "會考"}, {"id": "109-53", "y": "109", "n": 53, "a": "D", "m": "03a", "e": "伊斯坦堡橫跨歐亞兩洲，位於博斯普魯斯海峽（土耳其海峽），是黑海通往地中海的必經之地，曾是拜占庭帝國與鄂圖曼帝國的首都。", "s": null, "c": null, "x": "會考"}, {"id": "gs-115-64", "y": "115", "n": 64, "a": "D", "m": "03a", "e": "荷莫茲（荷姆茲）海峽是波斯灣唯一的出口，封鎖後沙烏地、伊拉克、科威特等國的石油無法從波斯灣運往阿拉伯海。", "s": "gs-115-g64.png", "c": null, "x": "學測"}, {"id": "gs-114-20", "y": "114", "n": 20, "a": "C", "m": "03", "e": "孟加拉灣所屬的大洋是印度洋。與美、日在印度洋聯合軍演（如馬拉巴爾演習）的是同為「四方安全對話」成員的印度與澳大利亞。", "s": null, "c": null, "x": "學測"}], "04": [{"id": "115-15", "y": "115", "n": 15, "a": "C", "m": "04", "e": "描述的是印加文明的馬丘比丘，位於秘魯安地斯山區（圖中丙），也就是環太平洋地震帶上，所以建築要防震。", "s": null, "c": "第五冊 第四章 中南美洲", "x": "會考"}, {"id": "115-28", "y": "115", "n": 28, "a": "A", "m": "04", "e": "震央在 149.20°W、56°N，在阿拉斯加南方的太平洋，屬於環太平洋地震帶，所以由太平洋海嘯警報中心研判。", "s": null, "c": "第五冊 第三章 北美洲", "x": "會考"}, {"id": "114-1", "y": "114", "n": 1, "a": "A", "m": "04", "e": "臺灣同時有地震與颱風兩種災害。日本也位於環太平洋地震帶，又常受颱風侵襲，最符合。", "s": null, "c": "第三冊 第二篇第一章 東北亞的自然環境與文化", "x": "會考"}, {"id": "112-27", "y": "112", "n": 27, "a": "D", "m": "04", "e": "依圖中比例尺量，噴發地點到西邊海岸約 6 公里。西班牙的加那利群島位在大西洋，不是太平洋；熔岩是往西流向海洋，表示地勢東高西低。", "s": null, "c": null, "x": "會考"}, {"id": "111-2", "y": "111", "n": 2, "a": "B", "m": "04", "e": "位於海岸山脈最南端、板塊交界附近的泥岩惡地，是臺東的利吉惡地，在圖中乙的位置。", "s": null, "c": null, "x": "會考"}, {"id": "109-32", "y": "109", "n": 32, "a": "D", "m": "04", "e": "震央在南亞東北部（印度、尼泊爾、不丹交界）的山地丘陵，是印澳板塊撞擊歐亞板塊的地震帶。南亞的雨季約在 6～10 月，9 月 18 日仍在雨季，連日降雨容易引發土石流、阻斷道路。", "s": null, "c": null, "x": "會考"}, {"id": "108-5", "y": "108", "n": 5, "a": "C", "m": "04", "e": "美洲不與其他洲相連，面積廣大，海岸線很長；北美洲有加拿大北極群島，中美洲加勒比海島嶼眾多，南美洲智利南部有峽灣。非洲沒有寒帶、缺少峽灣；亞洲、歐洲則與其他洲相連。", "s": null, "c": null, "x": "會考"}, {"id": "gs-113-20", "y": "113", "n": 20, "a": "D", "m": "04", "e": "依學界觀點，有袋類在岡瓦納大陸「內部」遷移：由南美洲經南極洲到達澳洲，大陸分裂後才在澳洲保存下來，所以路線要經過南極洲（丁）。", "s": null, "c": null, "x": "學測"}], "05": [{"id": "114-54", "y": "114", "n": 54, "a": "D", "m": "05", "e": "南喬治亞島是許多海獅、企鵝的棲地。巨大冰山擱淺撞上海岸，會破壞島嶼海岸，危及動物的棲息環境。", "s": "114-g52.png", "c": "第五冊 第六章 兩極地區與全球氣候變遷", "x": "會考"}, {"id": "113-17", "y": "113", "n": 17, "a": "A", "m": "c-nea", "e": "冬季西北季風越過日本海帶來水氣，在本州面向日本海的迎風面降下大雪。圖中甲是北陸地區的立山黑部，有名的「雪之大谷」雪壁就在這裡。", "s": null, "c": null, "x": "會考"}, {"id": "113-29", "y": "113", "n": 29, "a": "A", "m": "c-anz", "e": "臺灣荔枝適合夏雨、溫暖溼潤的副熱帶氣候。澳洲東岸的昆士蘭（甲）也是夏雨溼潤，最相似；丁在西南部，是冬雨的地中海型氣候。", "s": null, "c": null, "x": "會考"}, {"id": "112-3", "y": "112", "n": 3, "a": "A", "m": "05", "e": "全球暖化讓北極冰層變薄，當地居民以雪橇在冰上通行的傳統生活方式會變得危險。", "s": null, "c": null, "x": "會考"}, {"id": "112-49", "y": "112", "n": 49, "a": "B", "m": "c-africa", "e": "開普敦位在非洲西南端，屬於地中海型氣候。南半球 1 月是夏季，夏乾冬雨，所以 1 月溫暖、雨量較少。", "s": "112-g49.png", "c": null, "x": "會考"}, {"id": "111-15", "y": "111", "n": 15, "a": "D", "m": "c-na", "e": "臺灣大致是夏雨冬乾、夏秋多颱風的氣候；美國東南部的佛羅里達（丁）也是夏季多雨、常受颶風侵襲，兩地最相似。", "s": null, "c": null, "x": "會考"}, {"id": "110-18", "y": "110", "n": 18, "a": "D", "m": "05", "e": "冬季（1 月）低溫多雨、夏季（7、8 月）乾燥晴朗，就是冬雨夏乾的地中海型氣候。", "s": null, "c": null, "x": "會考"}, {"id": "110-29", "y": "110", "n": 29, "a": "C", "m": "c-na", "e": "甲地在美國西南部的沙漠氣候區，乾燥少雨，飛機零件不易生鏽，所以適合存放退役飛機。", "s": null, "c": null, "x": "會考"}, {"id": "109-34", "y": "109", "n": 34, "a": "D", "m": "05", "e": "熱帶莽原氣候有明顯的乾季與雨季。丁在 6～8 月（北半球夏季）降雨日數最多，12～2 月是 0 天，最符合。", "s": null, "c": null, "x": "會考"}, {"id": "108-3", "y": "108", "n": 3, "a": "C", "m": "c-africa", "e": "東非的肯亞與坦尚尼亞屬於熱帶莽原氣候，有乾、溼季之分。8 月時大批動物會遷徙到馬賽馬拉追逐水草。", "s": null, "c": null, "x": "會考"}, {"id": "108-32", "y": "108", "n": 32, "a": "D", "m": "c-europe", "e": "栓皮櫟分布在地中海沿岸，屬於地中海型氣候：冬雨夏乾，年雨量中等。", "s": null, "c": null, "x": "會考"}, {"id": "108-57", "y": "108", "n": 57, "a": "B", "m": "c-csa", "e": "智利北部是阿他加馬沙漠，西臨太平洋。沿岸的秘魯涼流使空氣下冷上暖、不易降雨，只會形成濃霧。", "s": "108-g57.png", "c": null, "x": "會考"}, {"id": "108-58", "y": "108", "n": 58, "a": "B", "m": "c-africa", "e": "需要「海上霧氣＋缺水沙漠」的地區。非洲西南部有本格拉涼流與那米比沙漠，條件和智利相同。", "s": "108-g57.png", "c": null, "x": "會考"}, {"id": "gs-115-17", "y": "115", "n": 17, "a": "D", "m": "c-anz", "e": "澳洲東岸大分水嶺一帶迎東南信風、雨量較多，是常綠闊葉林分布區；食蜜鳥棲地被破壞，當地生態系就難以維持永續。", "s": null, "c": null, "x": "學測"}, {"id": "gs-115-24", "y": "115", "n": 24, "a": "D", "m": "05w", "e": "印度洋北部是季風區，冬吹東北季風、夏吹西南季風，洋流方向也隨季節改變，所以航線「隨季節更迭而來回」，受風向與洋流影響。", "s": null, "c": null, "x": "學測"}, {"id": "gs-113-19", "y": "113", "n": 19, "a": "D", "m": "05b", "e": "終年潮濕的泥炭地多在東南亞熱帶雨林（如印尼、馬來西亞），焚林種油棕是典型例子。這些國家受殖民地式經濟影響，GDP 雖高，國民所得仍偏低。", "s": null, "c": null, "x": "學測"}, {"id": "gs-112-37", "y": "112", "n": 37, "a": "A", "m": "05w", "e": "來自波羅的海的潮濕氣團在德、比、盧降下豪雨，屬於中緯度的鋒面氣旋降水，與 60° 附近的副極地低壓帶（極圈氣旋帶）關係最密切。", "s": "gs-112-g36.png", "c": null, "x": "學測"}, {"id": "gs-111-66", "y": "111", "n": 66, "a": "C", "m": "05w", "e": "地中海位在 30°～40°N 附近，羅馬帝國的航線向西北航行會遇到西風帶的逆風，沿著陸地航行可以利用地形減輕盛行西風的影響。", "s": "gs-111-g65.png", "c": null, "x": "學測"}], "06": [{"id": "115-3", "y": "115", "n": 3, "a": "C", "m": "06", "e": "座標約 6°N、38°E 在衣索比亞，是咖啡產地。人工晒豆、翻動、剝皮等工作都靠人力，產品用來銷售，屬於勞力密集的商業性農業（熱帶栽培業）。", "s": null, "c": "第四冊 第六章 漠南非洲的產業與經濟", "x": "會考"}, {"id": "114-44", "y": "114", "n": 44, "a": "A", "m": "06", "e": "墨西哥的古文明（馬雅、阿茲提克）以原產美洲的玉米為主食，神官雕像手持的是玉米。", "s": "114-g43.png", "c": "第五冊 第四章 中南美洲", "x": "會考"}, {"id": "112-13", "y": "112", "n": 13, "a": "A", "m": "06", "e": "椰棗生長在熱帶乾燥地區，依靠綠洲農業種植。除了西亞，主要產區在北非（例如埃及、阿爾及利亞）。", "s": null, "c": null, "x": "會考"}, {"id": "111-16", "y": "111", "n": 16, "a": "C", "m": "06", "e": "婆羅洲大量砍伐原始森林改種油棕，原始森林縮小，野生動物（例如紅毛猩猩）的棲地也跟著縮小。", "s": null, "c": null, "x": "會考"}, {"id": "111-17", "y": "111", "n": 17, "a": "B", "m": "06", "e": "滴灌、機械栽種、無人機巡視、網路管理，都在用技術取代人力，目的是降低勞力成本。", "s": null, "c": null, "x": "會考"}, {"id": "110-16", "y": "110", "n": 16, "a": "B", "m": "06", "e": "象牙海岸、迦納、賴比瑞亞都在西非幾內亞灣沿岸，是世界主要的可可產區，砍伐森林改種可可。", "s": null, "c": null, "x": "會考"}, {"id": "109-55", "y": "109", "n": 55, "a": "B", "m": "06", "e": "蘭姆酒用甘蔗釀造。甘蔗是熱帶栽培業作物，古巴所在的加勒比海地區是主要產地。", "s": "109-g55.png", "c": null, "x": "會考"}, {"id": "108-17", "y": "108", "n": 17, "a": "B", "m": "06", "e": "原產衣索比亞、在 28°N～38°S 間的高海拔地區種植，產區以巴西、哥倫比亞最多，這是咖啡（阿拉比卡種）。", "s": null, "c": null, "x": "會考"}, {"id": "gs-115-22", "y": "115", "n": 22, "a": "A", "m": "06", "e": "描述的是巴西亞馬遜：砍伐熱帶雨林開闢牧牛場，暴雨使土壤養分流失。照片甲是雨林被成片砍伐、邊界整齊的景觀。", "s": null, "c": null, "x": "學測"}, {"id": "gs-115-23", "y": "115", "n": 23, "a": "A", "m": "06c", "e": "咖啡豆產自坦尚尼亞吉力馬札羅山麓。該地靠近赤道但海拔高，全年氣溫約 20°C、變化小，有兩次雨季，符合甲測站。", "s": null, "c": null, "x": "學測"}, {"id": "gs-111-21", "y": "111", "n": 21, "a": "C", "m": "06c", "e": "公平貿易生產商多在中南美洲、非洲、南亞與東南亞的熱帶地區，生產咖啡、可可、茶等熱帶栽培作物，這些地區在 20 世紀中期以前多曾是歐洲殖民地。", "s": null, "c": null, "x": "學測"}, {"id": "gs-111-28", "y": "111", "n": 28, "a": "C", "m": "06c", "e": "甲是棉花：播種需 15°C 以上，生長期要 20～30°C，在歐洲只能種在最南端、夏季炎熱的地中海地區，也就是希臘（寅）。", "s": "gs-111-g28.png", "c": null, "x": "學測"}, {"id": "gs-111-29", "y": "111", "n": 29, "a": "C", "m": "06", "e": "甲（棉花）、乙（玉米）都用大型機械大面積收割，屬於專業化耕作、追求規模經濟的商業性農業。", "s": "gs-111-g28.png", "c": null, "x": "學測"}], "07": [{"id": "115-17", "y": "115", "n": 17, "a": "B", "m": "07", "e": "石油輸出國家組織減產會讓國際石油供給變少，歐盟更難找到替代俄羅斯的石油，所以無助於擺脫依賴。", "s": null, "c": "第四冊 第四章 西亞與北非的衝突與轉變", "x": "會考"}, {"id": "114-28", "y": "114", "n": 28, "a": "B", "m": "07", "e": "圖中國家是新加坡（約 1.33°N），靠近赤道、地勢低平，最高點只有 163 公尺，沒有大河可發展水力，適合發展太陽能。", "s": null, "c": "第一冊 第一章 認識位置與地圖", "x": "會考"}, {"id": "110-20", "y": "110", "n": 20, "a": "D", "m": "07", "e": "太陽能資源豐富的國家多在低緯度、日照強的地區。斯堪地那維亞半島緯度高、冬季日照很短，最不可能。", "s": null, "c": null, "x": "會考"}, {"id": "109-49", "y": "109", "n": 49, "a": "A", "m": "07", "e": "哈薩克是石油出口國，外匯收入大幅減少，表示石油價格大跌，所以要改出口其他產品增加外匯。", "s": null, "c": null, "x": "會考"}, {"id": "gs-115-55", "y": "115", "n": 55, "a": "B", "m": "07", "e": "19 世紀英國統治的馬來半島因錫礦與橡膠種植吸引各地移民，華人採礦經商、印度人當警察，檳城正是這種多族群港市。", "s": "gs-115-g55.png", "c": null, "x": "學測"}], "08": [{"id": "115-5", "y": "115", "n": 5, "a": "A", "m": "08", "e": "歐洲西半部的國家都市化程度高、人均所得高，位於圖中右上方的甲區塊。", "s": null, "c": "第五冊 第二章 歐洲區域特色與俄羅斯", "x": "會考"}, {"id": "112-21", "y": "112", "n": 21, "a": "B", "m": "08", "e": "遷都可以減輕雅加達的負擔，但會破壞婆羅洲的雨林生態，要比較得失，也就是評估遷都的機會成本。", "s": null, "c": null, "x": "會考"}, {"id": "111-53", "y": "111", "n": 53, "a": "B", "m": "08", "e": "西歐吹盛行西風，汙染物會飄往汙染源的東方（下風處）。窮困的勞動階級只能住在汙染嚴重的東側，也就是乙。", "s": "111-g52.png", "c": null, "x": "會考"}, {"id": "108-19", "y": "108", "n": 19, "a": "A", "m": "08", "e": "美國都市化程度高（約八成），中國、奈及利亞較低。圖中美國的圓圈顏色最淺，所以淺色代表都市化程度最高。", "s": null, "c": null, "x": "會考"}, {"id": "gs-114-25", "y": "114", "n": 25, "a": "A", "m": "08", "e": "2000 到 2013 年，休士頓都會區各圈層人口都增加，尤其外圍 20 公里處成長最多，代表人口持續往都會區集中，也就是都市化。", "s": null, "c": null, "x": "學測"}, {"id": "gs-112-20", "y": "112", "n": 20, "a": "C", "m": "08", "e": "拉丁美洲住在 1000 萬人以上超大都市的比例明顯比歐洲高，主因是鄉村產業不健全，失業人口大量移往大城市（首要型都市明顯）。", "s": null, "c": null, "x": "學測"}, {"id": "gs-111-18", "y": "111", "n": 18, "a": "D", "m": "08", "e": "中南美洲都市化程度和歐美相當，但經濟發展較差，是因為鄉村生計困難，大量人口湧入大都市，形成「過度都市化」。", "s": null, "c": null, "x": "學測"}], "09": [{"id": "113-22", "y": "113", "n": 22, "a": "C", "m": "09", "e": "柬埔寨、泰國、緬甸、不丹、斯里蘭卡多數人信仰佛教，佛教發源於印度（佛陀在菩提伽耶悟道），圖中丙的位置。", "s": null, "c": null, "x": "會考"}, {"id": "111-1", "y": "111", "n": 1, "a": "C", "m": "09", "e": "參與者主要來自沙烏地阿拉伯、印尼、巴基斯坦、伊朗等伊斯蘭國家，這是每年在麥加舉行的伊斯蘭教朝覲。", "s": null, "c": null, "x": "會考"}, {"id": "109-56", "y": "109", "n": 56, "a": "D", "m": "09", "e": "沙烏地阿拉伯以伊斯蘭教為國教，伊斯蘭教禁止飲酒，酒類消費量最低。", "s": "109-g55.png", "c": null, "x": "會考"}, {"id": "108-49", "y": "108", "n": 49, "a": "D", "m": "09", "e": "穆斯林一生中應盡可能到麥加朝聖一次，虛擬實境的麥加朝聖是針對穆斯林設計。拉丁文、《聖經》與基督教有關，不吃牛肉則是印度教的飲食禁忌。", "s": null, "c": null, "x": "會考"}, {"id": "gs-115-45", "y": "115", "n": 45, "a": "A", "m": "09", "e": "伊斯蘭教反對偶像崇拜，塔利班認為佛像違反他們的伊斯蘭信仰觀點，因此炸毀巴米揚大佛。", "s": "gs-115-g45.png", "c": null, "x": "學測"}]};
+const done = {};
+function renderQs(){
+  const t = TOPICS[cur], list = QS[t.k] || [];
+  const nk = list.filter(q=>q.x==='會考').length, ng = list.length-nk;
+  $('qcount').textContent = `會考 ${nk} 題・學測 ${ng} 題`;
+  $('qs').innerHTML = list.map((q,i)=>`<article class="q${q.x==='學測'?' gsat':''}" data-i="${i}" data-x="${q.x}"${qf!=='全部'&&q.x!==qf?' hidden':''}>
+    <div class="qh"><b>${q.y} 年${q.x}　第 ${q.n} 題</b><span>${esc(mapName(q.m))}</span></div>
+    ${q.s?`<details open><summary>題組文章</summary><img loading="lazy" src="q/${q.s}" alt="${q.y}年${q.x}題組文章"></details>`:''}
+    <img loading="lazy" src="q/${q.id}.png" alt="${q.y}年${q.x}社會科第${q.n}題"><div class="tip">點題目圖片可以放大</div>
+    <div class="opts">${['A','B','C','D'].map(c=>`<button data-c="${c}" aria-label="選 ${c}">${c}</button>`).join('')}<button class="peek" data-c="?">直接看答案</button></div>
+    <div class="ansbox" hidden></div>
+  </article>`).join('');
+  updScore(); setQf(qf);
+}
+function mapName(k){ for(const t of TOPICS) for(const [mk,n] of t.maps) if(mk===k) return t.k+'｜'+n+(k.startsWith('c-')&&k!=='c-world'?'氣候圖':''); return ''; }
+function updScore(){
+  const t = TOPICS[cur], list = QS[t.k]||[], d = done[t.k]||{};
+  const n = Object.keys(d).length, ok = Object.values(d).filter(Boolean).length;
+  $('score').textContent = n ? `已作答 ${n} / ${list.length} 題，答對 ${ok} 題` : '';
+}
+let qf = store.get('atlas-qf') || '全部';
+function setQf(f){ qf=f; store.set('atlas-qf',f); document.querySelectorAll('#qf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f)); document.querySelectorAll('#qs .q').forEach(a=>a.hidden = f!=='全部' && a.dataset.x!==f); }
+$('qf').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setQf(b.dataset.f);});
+let lbz = 1.8;
+function lbSize(){ $('lbi').style.width = Math.round($('lbb').clientWidth*lbz)+'px'; }
+function openLb(src, title){ $('lbi').src = src; $('lbt').textContent = title; $('lb').hidden = false; document.body.style.overflow='hidden'; lbz = innerWidth < 700 ? 1.8 : 1.1; lbSize(); $('lbb').scrollTo(0,0); }
+$('lbx').onclick = ()=>{ $('lb').hidden = true; document.body.style.overflow=''; };
+$('lbp').onclick = ()=>{ lbz = Math.min(4, lbz*1.25); lbSize(); };
+$('lbm').onclick = ()=>{ lbz = Math.max(1, lbz/1.25); lbSize(); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('lb').hidden) $('lbx').onclick(); });
+$('qs').addEventListener('click',e=>{
+  const im = e.target.closest('.q img'); if(im){ openLb(im.src, im.alt); return; }
+  const b = e.target.closest('button'); if(!b) return;
+  const art = b.closest('.q'), q = QS[TOPICS[cur].k][+art.dataset.i];
+  if(b.dataset.go){ showMap(b.dataset.go); $('mapcard').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const c = b.dataset.c; if(!c) return;
+  const box = art.querySelector('.ansbox');
+  if(c!=='?' && !box.hidden) return;
+  art.querySelectorAll('.opts button[data-c]').forEach(x=>{ if(x.dataset.c===q.a) x.classList.add('ok'); });
+  if(c!=='?' && c!==q.a) b.classList.add('no');
+  const k = TOPICS[cur].k; done[k] = done[k]||{};
+  if(c!=='?' && !(q.id in done[k])) done[k][q.id] = (c===q.a);
+  box.hidden = false;
+  box.innerHTML = `<strong>${c==='?'?'':(c===q.a?'答對了！':'再想想～')}正確答案：(${q.a})</strong><br>${esc(q.e)}${q.c?`<div class="ch">翰林版課本：${esc(q.c)}</div>`:''}<div class="ab"><button data-go="${q.m}">看地圖：${esc(mapName(q.m))}</button>${q.x==='會考'?`<a href="https://public.ehanlin.com.tw/pre-exam/cap/${q.y}%E6%9C%83%E8%80%83%E7%A4%BE%E6%9C%83%E8%A7%A3%E6%9E%90.pdf" target="_blank" rel="noopener">翰林 ${q.y} 年解析卷</a>`:''}</div>`;
+  updScore();
+});
+
+$('galcover').src = CIMG('cover');
+$('galgrid').innerHTML = [['world','世界氣候總圖','World']].concat(REGIONS).map(([k,n,e])=>`<button data-k="c-${k}"><img loading="lazy" src="${CIMG(k)}" alt=""><span>${esc(n)}<i>${esc(e)}</i></span></button>`).join('');
+$('galgrid').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; showMap(b.dataset.k); $('mapcard').scrollIntoView({behavior:'smooth',block:'start'});});
+buildTabs();
+window.addEventListener('hashchange',()=>{ const i=TOPICS.findIndex(t=>t.k===location.hash.slice(1)); if(i>=0 && i!==cur) go(i); });
+const fromHash = TOPICS.findIndex(t=>t.k===location.hash.slice(1));
+go(fromHash>=0 ? fromHash : (+store.get('atlas-topic')||0));
+</script>
+</body>
+</html>
